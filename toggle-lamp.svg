@@ -1,0 +1,36 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <!-- Wall background -->
+  <rect x="0" y="0" width="256" height="256" fill="#103A9C" />
+
+  <!-- Faceplate (now yellow) -->
+  <rect x="16" y="16" width="224" height="224" rx="16" ry="16"
+        fill="#FFF573"
+        stroke="#CFCFCF"
+        stroke-width="4" />
+
+  <!-- Inner border -->
+  <rect x="26" y="26" width="204" height="204" rx="12" ry="12"
+        fill="none"
+        stroke="#757575"
+        stroke-width="3" />
+
+  <!-- Switch body -->
+  <rect x="88" y="64" width="80" height="128" rx="12" ry="12"
+        fill="#F4F4F4"
+        stroke="#8F8F8F"
+        stroke-width="3" />
+
+  <!-- Top protruding part (ON position) -->
+  <rect x="92" y="68" width="72" height="60" rx="10" ry="10"
+        fill="#A1A1A1"
+        stroke="#575757"
+        stroke-width="2" />
+
+  <!-- Highlight strip -->
+  <rect x="94" y="70" width="68" height="12" rx="6" ry="6"
+        fill="#8E8E8E" />
+
+  <!-- Shadow line -->
+  <rect x="92" y="126" width="72" height="3"
+        fill="#5C5C5C" opacity="0.9" />
+</svg>

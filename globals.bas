@@ -1,0 +1,57 @@
+' GLOBALS.BAS
+' GLOBAL CONSTANTS AND HELPER FUNCTIONS
+#include "crt/stdlib.bi"
+
+' EXPLICITLY DECLARE SETENV
+Extern "C"
+	Declare Function setenv (ByVal name As ZString Ptr, ByVal value As ZString Ptr, ByVal overwrite As Long) As Long
+End Extern
+
+' GLOBAL GUI WIDGETS REQUIRED BY LOGS.BAS AND MAIN.BAS
+Dim Shared As GtkWidget Ptr win
+Dim Shared As GtkWidget Ptr lbl_status
+
+' DEBUG CONSTANT - SET TO TRUE TO ENABLE LOGGING
+CONST DEBUG_MODE = TRUE
+
+' DECLARE THE LOGGING SUBROUTINE
+DECLARE SUB LogDebug(ByVal logMsg As String)
+
+' SUBROUTINE TO LOG MESSAGES TO A FILE IN THE USER'S HOME DIRECTORY
+SUB LogDebug(ByVal logMsg As String)
+	' CHECK IF DEBUGGING IS ENABLED
+	IF DEBUG_MODE THEN
+		DIM fileNum As Long
+		DIM logPath As String
+		DIM homeDir As String
+
+		' GET THE USER'S HOME DIRECTORY
+		homeDir = ENVIRON("HOME")
+
+		' FALLBACK TO CURRENT DIRECTORY IF HOME IS NOT SET
+		IF LEN(homeDir) = 0 THEN
+			homeDir = "."
+		END IF
+
+		' CONSTRUCT THE FULL PATH TO THE LOG FILE
+		logPath = homeDir & "/.toggle-server.log"
+
+		' GET A FREE FILE NUMBER
+		fileNum = FREEFILE
+
+		' OPEN THE FILE FOR APPENDING
+		IF OPEN(logPath FOR APPEND AS #fileNum) = 0 THEN
+			' WRITE THE TIMESTAMP AND MESSAGE
+			PRINT #fileNum, DATE & " " & TIME & " : " & logMsg
+			' CLOSE THE FILE
+			CLOSE #fileNum
+		END IF
+	END IF
+END SUB
+
+' CONSTRUCTOR TO SET AUDIO DRIVER PREFERENCE
+SUB InitAudioEnv CONSTRUCTOR
+	' FORCE LIBAO TO USE PULSEAUDIO DRIVER
+	' THIS IS CRITICAL WHEN RUNNING AS ROOT TO CONNECT TO USER SESSION
+	setenv("AO_DRIVER", "pulse", 1) ' Disable to allow fallback logic in audio.bas
+END SUB
